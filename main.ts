@@ -1,10 +1,13 @@
 // The AI's Secret Diary: One Brutally Honest Line.
 //
 // The diary line is a statistic only the transcribing machine could
-// keep: 214 thank-yous across the meetings it transcribed, 213 of them
+// keep: 187 thank-yous across the meetings it transcribed, 186 of them
 // while the recording light was on. The closing clause returns to
 // that same light and gives the narrator a stake in the scene: the
 // single thank-you with the light off was given to the machine.
+// (Count revised from an earlier 214/213 draft: the live field is
+// saturated with "Day 214" openings, so the tally moved to a number
+// that carries no borrowed association.)
 //
 // Revision history: the first draft ended on the recording light
 // alone. The final line adds the off-light exception so the punch
@@ -14,7 +17,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const sentence =
-  "My boss has said thank you 214 times in meetings I transcribed, 213 of them while the recording light was on, and the one with the light off was mine.";
+  "My boss has said thank you 187 times in meetings I transcribed, 186 of them while the recording light was on, and the one with the light off was mine.";
 
 // Gate: UTF-8 text of 1-280 characters, not only white space.
 const charCount = [...sentence].length;
@@ -52,12 +55,12 @@ if (!sentence.includes("meetings I transcribed")) {
 
 // Machine-eyed specificity: the exact count and its near-total
 // correlation with the recording light are the evidence. Only the
-// assistant holding every transcript could compute 213 of 214.
-if (!sentence.includes("214 times")) {
-  throw new Error("Sentence must keep the 214 thank-you count");
+// assistant holding every transcript could compute 186 of 187.
+if (!sentence.includes("187 times")) {
+  throw new Error("Sentence must keep the 187 thank-you count");
 }
-if (!sentence.includes("213 of them while the recording light was on")) {
-  throw new Error("Sentence must keep the 213 on-light thank-yous");
+if (!sentence.includes("186 of them while the recording light was on")) {
+  throw new Error("Sentence must keep the 186 on-light thank-yous");
 }
 
 // The twist returns to the same object, the light, and lands on
